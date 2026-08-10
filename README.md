@@ -232,8 +232,8 @@ require("float-help").setup({
 
 | Option | Type | Default | Description |
 | --- | --- | --- | --- |
-| `width` | `number` | `0.8` | Width as a fraction of the current window |
-| `height` | `number` | `0.8` | Height as a fraction of the current window |
+| `width` | `number` | `0.8` | Width as a fraction of the editor |
+| `height` | `number` | `0.8` | Height as a fraction of the editor |
 | `border` | `string` or border table | `"rounded"` | Border accepted by `nvim_open_win()` |
 | `title` | `string` or title chunks | `"float-help.nvim"` | Floating-window title |
 | `title_pos` | `string` | `"center"` | Title alignment: `"left"`, `"center"`, or `"right"` |

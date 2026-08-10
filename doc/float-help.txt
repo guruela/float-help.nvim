@@ -238,8 +238,7 @@ width~
 	Type: number
 	Default: 0.8
 
-	Width of the floating window as a fraction of the current window's
-	width.
+	Width of the floating window as a fraction of the editor width.
 
 	Example: >
 
@@ -252,8 +251,7 @@ height~
 	Type: number
 	Default: 0.8
 
-	Height of the floating window as a fraction of the current window's
-	height.
+	Height of the floating window as a fraction of the editor height.
 
 	Example: >
 

@@ -67,12 +67,15 @@ local create_help_buffer = function(tag)
 end
 
 local create_window = function(opts)
-    local max_height = vim.api.nvim_win_get_height(0)
-    local max_width = vim.api.nvim_win_get_width(0)
+    -- The float is positioned relative to the editor, so its dimensions must
+    -- also be derived from the editor. Using the current window here makes the
+    -- float shrink and shifts it left or right when opened from a split.
+    local max_height = vim.o.lines - vim.o.cmdheight
+    local max_width = vim.o.columns
     local height = math.floor(max_height * opts.height)
     local width = math.floor(max_width * opts.width)
-    local col = ((max_width - width) / 2)
-    local row = ((max_height - height) / 2)
+    local col = math.floor((max_width - width) / 2)
+    local row = math.floor((max_height - height) / 2)
 
     M.win = vim.api.nvim_open_win(M.buf, opts.focus, {
         relative = 'editor',
