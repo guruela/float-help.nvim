@@ -173,10 +173,28 @@ M.setup = function(opts)
     config = vim.tbl_extend('force', defaults, opts or {})
 
     vim.api.nvim_create_user_command('Fh', function(command)
-        M.toggle(command.args)
+        if command.args == 'toggle' then
+            M.toggle()
+        else
+            M.toggle(command.args)
+        end
     end, {
         nargs = '?',
-        complete = 'help',
+        complete = function(arg_lead)
+            local matches = vim.fn.getcompletion(arg_lead, 'help')
+
+            if ('toggle'):sub(1, #arg_lead) == arg_lead then
+                for index = #matches, 1, -1 do
+                    if matches[index] == 'toggle' then
+                        table.remove(matches, index)
+                    end
+                end
+
+                table.insert(matches, 1, 'toggle')
+            end
+
+            return matches
+        end,
         desc = 'Toggle floating help',
         force = true,
     })

@@ -159,11 +159,11 @@ produce an "already exists" error.
 5. User command                                             *float-help-command*
 
 							*:Fh*
-:Fh [tag]
+:Fh [toggle|tag]
 	Open, navigate, hide, or restore floating help.
 
-	The optional argument is a standard Neovim help tag. Completion uses
-	Neovim's help-tag completion.
+	The optional argument is `toggle` or a standard Neovim help tag.
+	Completion includes `toggle` and Neovim's help tags.
 
 OPEN A TAG~
 
@@ -189,6 +189,17 @@ different topic was retained, bare |:Fh| changes the float back to the starting
 help page.
 
 TOGGLE THE ACTIVE TOPIC~
+
+Use `toggle` to hide or restore the active help session without changing its
+topic: >
+
+    :Fh lua
+    :Fh toggle
+    :Fh toggle
+<
+The final command restores the same topic, cursor position, and scroll
+position. If no retained session exists, `:Fh toggle` opens the starting
+help page.
 
 Repeat the command for the active topic to hide the float: >
 

@@ -134,6 +134,12 @@ Run the same command again to hide the floating window:
 :Fh vim.lsp
 ```
 
+Alternatively, toggle the current help session explicitly:
+
+```vim
+:Fh toggle
+```
+
 Open Neovim's starting help page:
 
 ```vim
@@ -153,7 +159,8 @@ Pass any valid Neovim help tag to `:Fh`:
 :Fh diagnostic
 ```
 
-Press `<Tab>` after `:Fh ` to use Neovim's native help-tag completion:
+Press `<Tab>` after `:Fh ` to complete `toggle` or use Neovim's native
+help-tag completion:
 
 ```vim
 :Fh vim.<Tab>
@@ -171,6 +178,22 @@ If another help topic is retained, bare `:Fh` switches back to the starting
 help page.
 
 ### Toggle the window
+
+Use `:Fh toggle` to hide or restore the current help session without changing
+its topic:
+
+```vim
+:Fh lua
+" The float opens.
+
+:Fh toggle
+" The float is hidden.
+
+:Fh toggle
+" The same topic, cursor position, and scroll position are restored.
+```
+
+If no help session exists yet, `:Fh toggle` opens Neovim's starting help page.
 
 Calling `:Fh` for the currently displayed topic toggles the floating window:
 
